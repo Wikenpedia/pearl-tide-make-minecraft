@@ -1,5 +1,11 @@
 # PEARL TIDE
 
+[![make.fun · make-minecraft-01](https://make.fun/badge/make-minecraft-01.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![rank](https://make.fun/badge/make-minecraft-01/Wikenpedia/pearl-tide-make-minecraft/rank.svg)](https://make.fun/bounty/make-minecraft-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![reward](https://make.fun/badge/make-minecraft-01/Wikenpedia/pearl-tide-make-minecraft/reward.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+
+An entry in make.fun's [Make Minecraft (with a twist!)](https://make.fun/bounty/make-minecraft-01) bounty.
+
 A bright first-person voxel island where the sea rises on a timer. The twist: the tide changes where you can go and what you can mine.
 
 At **low tide** the seabed is exposed and six black-pearl oyster beds open. At **high tide** the low ground floods to 13 blocks, so bridges and towers to high ground are the way to get around. Carry the pearls to the **Tide Shrine** on the summit and offer all six before the **Great Tide** arrives to win; drown in the deep water or let the Great Tide catch you and you lose.
