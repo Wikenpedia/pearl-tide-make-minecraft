@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEARL TIDE</title>
+<meta name="description" content="PEARL TIDE — a bright voxel island where the sea rises on a timer. Mine the exposed seabed at low tide, offer six black pearls at the Tide Shrine, and beat the Great Tide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23fff4d6'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="PEARL TIDE, a bright voxel island where the tide rises and falls"></canvas>
+<div id="underwater" aria-hidden="true"></div>
+<div id="golden" aria-hidden="true"></div>
+
+<div id="hud" aria-live="polite">
+  <div class="hud-top">
+    <div class="panel pearls-panel">
+      <div class="label">Black Pearls</div>
+      <div class="pearl-value"><span id="pearls">0</span><span class="pearl-slash">/</span><span id="pearl-goal">6</span></div>
+      <div class="pips" id="pearl-pips"></div>
+      <div class="carry-line"><span class="carry-dot"></span><span>Carrying</span><b id="carried">0</b></div>
+    </div>
+
+    <div class="panel tide-panel" id="tide-panel">
+      <div class="tide-phase" id="tide-phase">LOW TIDE</div>
+      <div class="tide-clock" id="tide-clock">0:42</div>
+      <div class="tide-bar"><div class="tide-fill" id="tide-fill"></div></div>
+      <div class="tide-sub" id="tide-sub">seabed exposed</div>
+      <div class="great-tide" id="great-tide"><span>Great Tide</span><b id="great-clock">7:00</b></div>
+    </div>
+
+    <div class="panel stats-panel">
+      <div class="hearts" id="hearts" aria-label="health"></div>
+      <div class="score-line"><span class="label">Score</span><b id="score">0</b></div>
+      <div class="time-line"><span class="label">Time</span><b id="timer">0:00</b></div>
+    </div>
+  </div>
+
+  <div class="hud-corner">
+    <div class="tiny"><span>Mined</span><b id="broken">0</b></div>
+    <div class="tiny"><span>Placed</span><b id="placed">0</b></div>
+    <div class="tiny"><span class="keycap small">M</span><b>Sound</b></div>
+  </div>
+
+  <div class="crosshair" id="crosshair" aria-hidden="true"><i></i><i></i><s></s></div>
+
+  <div class="action-hint" id="action-hint"><span class="keycap">E</span><span id="action-label">Offer pearl</span></div>
+  <div class="target-hint" id="target-hint"><span class="keycap">LMB</span><span id="target-label">Mine oyster</span></div>
+
+  <div class="lock-hint" id="lock-hint">CLICK TO LOOK AROUND<span>ESC releases the mouse</span></div>
+
+  <div class="hotbar" id="hotbar"></div>
+
+  <div class="toasts" id="toasts" aria-live="assertive"></div>
+</div>
+
+<div id="title">
+  <div class="title-veil"></div>
+  <div class="title-inner">
+    <div class="eyebrow"><span class="dot"></span>A VOXEL ISLAND WITH A RISING SEA</div>
+    <h1 class="logo"><span class="word-pearl">PEARL</span><span class="word-tide">TIDE</span></h1>
+    <p class="tagline">Six black pearls sleep in the seabed, and the sea only lets go of them at low tide. Mine the beds, carry the pearls to the Tide Shrine on the hill, and fill all six slots before the Great Tide swallows the island.</p>
+
+    <div class="title-actions">
+      <button id="play" class="play-button" type="button">
+        <span class="play-icon">▶</span>
+        <span class="play-label">Play</span>
+      </button>
+      <div class="play-note">or press <span class="keycap">ENTER</span></div>
+    </div>
+
+    <div class="controls-card">
+      <div class="control"><span class="keys"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span></span><span class="what">Walk the island</span></div>
+      <div class="control"><span class="keys"><span class="keycap wide">Mouse</span></span><span class="what">Look around</span></div>
+      <div class="control"><span class="keys"><span class="keycap wide">Space</span></span><span class="what">Jump / swim up</span></div>
+      <div class="control"><span class="keys"><span class="keycap wide">L Click</span></span><span class="what">Break · mine oysters</span></div>
+      <div class="control"><span class="keys"><span class="keycap wide">R Click</span></span><span class="what">Place block</span></div>
+      <div class="control"><span class="keys"><span class="keycap">1</span><span class="keycap">2</span><span class="keycap">3</span><span class="keycap">4</span></span><span class="what">Pick hotbar block</span></div>
+      <div class="control"><span class="keys"><span class="keycap">E</span></span><span class="what">Offer pearls at shrine</span></div>
+      <div class="control"><span class="keys"><span class="keycap">R</span><span class="keycap">M</span></span><span class="what">Restart tide · mute</span></div>
+    </div>
+
+    <div class="title-foot">
+      <div class="best">BEST SCORE <b id="best-score">0</b></div>
+      <div class="made">6 BLACK PEARLS · ONE SHRINE · THE GREAT TIDE</div>
+    </div>
+  </div>
+</div>
+
+<div id="win" class="end-screen" aria-hidden="true">
+  <div class="end-veil"></div>
+  <div class="end-card">
+    <div class="end-eyebrow">GOLDEN TIDE · SHRINE COMPLETE</div>
+    <h2 class="end-title">THE TIDE IS YOURS</h2>
+    <p class="end-sub">Six black pearls sit on the Tide Shrine. The sea has turned to gold and the island is yours.</p>
+    <div class="stat-grid" id="win-stats"></div>
+    <div class="end-actions">
+      <button id="win-again" class="end-button" type="button">Play again</button>
+      <span class="end-note">BEST SCORE <b id="win-best">0</b></span>
+    </div>
+  </div>
+</div>
+
+<div id="lose" class="end-screen" aria-hidden="true">
+  <div class="end-veil"></div>
+  <div class="end-card">
+    <div class="end-eyebrow" id="lose-eyebrow">THE SEA TOOK YOU</div>
+    <h2 class="end-title" id="lose-title">SWEPT AWAY</h2>
+    <p class="end-sub" id="lose-sub">The water closed over your head and the current carried you out.</p>
+    <div class="stat-grid" id="lose-stats"></div>
+    <div class="tip">
+      <span class="tip-label">Tip</span>
+      <p id="lose-tip">Low tide lasts 42 seconds. Mine one bed, then offer the pearl at the shrine before the water turns.</p>
+    </div>
+    <div class="end-actions">
+      <button id="lose-retry" class="end-button" type="button">Try again</button>
+      <span class="end-note">BEST SCORE <b id="lose-best">0</b></span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
